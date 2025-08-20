@@ -1,0 +1,276 @@
+/* 通用样式重置（可使用 normalize.css 等更完善方案） */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* 头部导航样式 */
+.header {
+  background-color: #fff;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+}
+
+.nav li {
+  margin-left: 20px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #333;
+  padding: 10px 0;
+  transition: color 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #008000; /* 选中、 hover 时颜色，可改 */
+}
+
+/* banner 样式 */
+.banner-img,
+.about-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 首页主要内容区样式 */
+.main-content {
+  padding: 50px 0;
+  text-align: center;
+}
+
+.welcome-title {
+  color: #008000;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.main-title {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.desc {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  line-height: 1.8;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 12px 30px;
+  background-color: #008000;
+  color: #fff;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.btn-green {
+  background-color: #66bb6a;
+}
+
+.btn:hover {
+  background-color: #006400;
+}
+
+/* 企业介绍页 - 企业简介 */
+.company-profile,
+.corporate-culture,
+.research-strength,
+.corporate-honors {
+  padding: 50px 0;
+}
+
+.title {
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.en-title {
+  text-align: center;
+  color: #999;
+  margin-bottom: 30px;
+}
+
+  /* 合作案例标题样式 */
+    .case-title {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 24px;
+    }
+
+    /* 图片列表布局 */
+    .case-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .case-item {
+      width: 200px;
+      text-align: center;
+    }
+ .pagination {
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .case-item img {
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+    }
+
+    /* 分页样式，可根据喜好调整 */
+    .pagination {
+      justify-content: center;
+      margin: 30px 0;
+    }
+.company-profile p {
+  text-align: justify;
+  margin-bottom: 15px;
+}
+   
+    <!-- 自定义工具类 -->
+
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+        }
+
+    
+
+        /* 基础动画定义 */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 导航栏滚动效果 */
+        .navbar-scrolled {
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+/* 企业文化 */
+.culture-list {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.culture-item {
+  width: 23%;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.culture-item img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.culture-item h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+/* 科研实力 */
+.research-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.research-detail img {
+  width: 45%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.research-detail p {
+  flex: 1;
+  text-align: justify;
+  margin-bottom: 15px;
+}
+
+/* 企业荣誉 */
+.honor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.honor-list img {
+  width: 22%;
+  height: auto;
+  border: 1px solid #eee;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+/* 底部样式 */
+.footer {
+  background-color: #f5f5f5;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 50px;
+}

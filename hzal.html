@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大禾科技 - 应用案例</title>
+		<link rel="stylesheet" href="dahe.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 农业绿色作为主色调
+                        secondary: '#8D6E63', // 泥土色作为辅助色
+                        neutral: '#F5F5F5', // 浅灰色背景
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .case-card {
+                @apply bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl;
+            }
+            .case-image {
+                @apply w-full h-48 object-cover transition-transform duration-500;
+            }
+            .case-card:hover .case-image {
+                @apply transform scale-110;
+            }
+            .pagination-btn {
+                @apply px-4 py-2 rounded-md transition-all duration-300;
+            }
+            .pagination-btn.active {
+                @apply bg-primary text-white;
+            }
+            .pagination-btn:not(.active) {
+                @apply bg-gray-100 text-gray-700 hover:bg-gray-200;
+            }
+            .modal-backdrop {
+                @apply fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300;
+            }
+            .modal-backdrop.active {
+                @apply opacity-100 pointer-events-auto;
+            }
+            .modal-content {
+                @apply bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-hidden relative transform transition-transform duration-300 scale-95;
+            }
+            .modal-backdrop.active .modal-content {
+                @apply scale-100;
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral min-h-screen">
+	<header class="header">
+	  <div class="container">
+	    <div class="logo">
+	      <a href="index.html"><img src="images/logo.png" alt="大禾科技logo"></a>
+	    </div>
+	    <nav class="nav">
+	      <ul>
+	        <li><a href="index.html" >首页</a></li>
+	        <li><a href="about.html">企业介绍</a></li>
+	        <li><a href="hxys.html">核心优势</a></li>
+	        <li><a href="hzal.html" class="active">应用案例</a></li>
+	        <li><a href="news.html">企业新闻</a></li>
+	        <li><a href="nsxy.html">农商学院</a></li>
+	        <li><a href="lxwm.html">联系我们</a></li>
+	        <li><a href="eng.html">English</a></li>
+	      </ul>
+	    </nav>
+	  </div>
+	</header>
+	<section class="about-banner">
+	  <img src="images/heal.png" alt="企业介绍banner">
+	</section>
+    <div class="container mx-auto px-4 py-12">
+        <!-- 页面标题 -->
+        <div class="text-center mb-12">
+            <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold text-gray-800 relative inline-block">
+                合作案例
+                <span class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-primary"></span>
+            </h1>
+        </div>
+
+        <!-- 案例展示区 -->
+        <div id="cases-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <!-- 案例卡片将通过JS动态生成 -->
+        </div>
+
+        <!-- 分页控件 -->
+        <div class="flex justify-center items-center space-x-2 mt-8">
+            <button id="prev-page" class="pagination-btn" aria-label="上一页">
+                <i class="fa fa-chevron-left"></i>
+            </button>
+            <div id="page-numbers" class="flex space-x-1">
+                <!-- 页码按钮将通过JS动态生成 -->
+            </div>
+            <button id="next-page" class="pagination-btn" aria-label="下一页">
+                <i class="fa fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 大图查看模态框 -->
+    <div id="image-modal" class="modal-backdrop">
+        <div class="modal-content">
+            <button id="close-modal" class="absolute top-4 right-4 w-10 h-10 bg-black bg-opacity-50 text-white rounded-full flex items-center justify-center hover:bg-opacity-70 transition-colors z-10">
+                <i class="fa fa-times"></i>
+            </button>
+            <img id="modal-image" src="images/111.png" alt="案例大图" class="w-full h-full object-contain">
+            <div id="modal-caption" class="p-4 bg-gray-50 text-center text-gray-700 font-medium">
+                <!-- 图片说明将通过JS动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 案例数据 - 使用提供的图片链接并复制以达到24个案例
+        const caseImages = "images/11";
+        
+
+        // 生成24个案例数据
+        const cases = [];
+        const locations = [
+            "泰国清迈", "泰国梅州大学", "青海西宁", "新疆芳草湖农场", 
+            "安徽滁州", "南京高淳", "安徽蚌埠", "山东济南",
+            "河南郑州", "四川成都", "云南昆明", "贵州贵阳",
+            "湖南长沙", "湖北武汉", "江西南昌", "浙江杭州",
+            "江苏苏州", "福建福州", "广东广州", "广西南宁",
+            "海南海口", "陕西西安", "甘肃兰州", "黑龙江哈尔滨"
+        ];
+        
+        const crops = ["水稻", "蔬菜", "棉花", "小麦", "玉米", "水果"];
+        
+        for (let i = 1; i <= 24; i++) {
+            const imageIndex = i % caseImages.length;
+            const cropIndex = Math.floor(i / 4) % crops.length;
+            cases.push({
+                id: i + 1,
+                image: caseImages+i+".png",
+                title: `${2025}年${locations[i]}${crops[cropIndex]}种植示范基地`,
+                description: `${locations[i]}地区${crops[cropIndex]}高产示范项目，采用先进种植技术，亩产提高30%`
+            });
+        }
+
+        // 分页配置
+        const casesPerPage = 8;
+        let currentPage = 1;
+        const totalPages = Math.ceil(cases.length / casesPerPage);
+
+        // DOM元素
+        const casesContainer = document.getElementById('cases-container');
+        const pageNumbersContainer = document.getElementById('page-numbers');
+        const prevPageBtn = document.getElementById('prev-page');
+        const nextPageBtn = document.getElementById('next-page');
+        const imageModal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+        const modalCaption = document.getElementById('modal-caption');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        // 渲染案例
+        function renderCases(page) {
+            casesContainer.innerHTML = '';
+            const startIndex = (page - 1) * casesPerPage;
+            const endIndex = startIndex + casesPerPage;
+            const currentCases = cases.slice(startIndex, endIndex);
+
+            currentCases.forEach(caseItem => {
+                const caseCard = document.createElement('div');
+                caseCard.className = 'case-card group';
+                caseCard.innerHTML = `
+                    <div class="overflow-hidden">
+                        <img src="${caseItem.image}" alt="${caseItem.title}" class="case-image" data-id="${caseItem.id}">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2 h-12 flex items-center">${caseItem.title}</h3>
+                    </div>
+                `;
+                casesContainer.appendChild(caseCard);
+
+                // 添加点击事件
+                const imgElement = caseCard.querySelector('img');
+                imgElement.addEventListener('click', () => openImageModal(caseItem));
+            });
+
+            // 添加淡入动画
+            setTimeout(() => {
+                Array.from(casesContainer.children).forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50 * index);
+                });
+            }, 10);
+        }
+
+        // 渲染分页
+        function renderPagination() {
+            pageNumbersContainer.innerHTML = '';
+            
+            // 只显示当前页附近的页码，最多显示5个页码
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, startPage + 4);
+            
+            // 如果接近末尾，调整起始页
+            if (endPage - startPage < 4 && startPage > 1) {
+                startPage = Math.max(1, endPage - 4);
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `pagination-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => goToPage(i));
+                pageNumbersContainer.appendChild(pageBtn);
+            }
+
+            // 禁用/启用上一页/下一页按钮
+            prevPageBtn.disabled = currentPage === 1;
+            prevPageBtn.classList.toggle('opacity-50', currentPage === 1);
+            prevPageBtn.classList.toggle('cursor-not-allowed', currentPage === 1);
+            
+            nextPageBtn.disabled = currentPage === totalPages;
+            nextPageBtn.classList.toggle('opacity-50', currentPage === totalPages);
+            nextPageBtn.classList.toggle('cursor-not-allowed', currentPage === totalPages);
+        }
+
+        // 跳转到指定页
+        function goToPage(page) {
+            if (page < 1 || page > totalPages) return;
+            
+            // 添加页面切换动画
+            casesContainer.style.opacity = '0';
+            casesContainer.style.transform = 'translateY(20px)';
+            casesContainer.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            
+            setTimeout(() => {
+                currentPage = page;
+                renderCases(currentPage);
+                renderPagination();
+                
+                // 恢复容器样式
+                casesContainer.style.opacity = '1';
+                casesContainer.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        // 打开图片模态框
+        function openImageModal(caseItem) {
+            modalImage.src = caseItem.image;
+            modalImage.alt = caseItem.title;
+            modalCaption.textContent = caseItem.title;
+            imageModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        }
+
+        // 关闭图片模态框
+        function closeImageModal() {
+            imageModal.classList.remove('active');
+            document.body.style.overflow = ''; // 恢复滚动
+        }
+
+        // 事件监听
+        prevPageBtn.addEventListener('click', () => goToPage(currentPage - 1));
+        nextPageBtn.addEventListener('click', () => goToPage(currentPage + 1));
+        closeModalBtn.addEventListener('click', closeImageModal);
+        
+        // 点击模态框背景关闭
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal) {
+                closeImageModal();
+            }
+        });
+        
+        // 键盘ESC关闭模态框
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && imageModal.classList.contains('active')) {
+                closeImageModal();
+            }
+        });
+
+        // 初始化页面
+        renderCases(currentPage);
+        renderPagination();
+    </script>
+	
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 大禾科技发展（南京）有限公司 版权所有</p>
+    </div>
+  </footer>
+
+</body>
+</html>

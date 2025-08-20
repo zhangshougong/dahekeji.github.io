@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大禾科技 - 核心优势</title>
+  <link rel="stylesheet" href="dahe.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="dahe.js"></script>
+  <style>
+    /* 通用样式重置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "微软雅黑", sans-serif;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: #333;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+
+    /* banner 图 */
+    .banner {
+      width: 100%;
+      height: 300px;
+      background: url('banner.jpg') center/cover no-repeat;
+    }
+
+    /* 核心优势 */
+    .core-advantage {
+      width: 1200px;
+      margin: 40px auto;
+    }
+
+    .core-advantage h2 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 30px;
+
+    }
+
+    .advantage-item {
+			  background-color: #eeeeee;
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .advantage-item img {
+      width: 40%;
+      margin-right: 30px;
+    }
+
+    .advantage-text {
+      flex: 1;
+    }
+
+    .advantage-text h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .advantage-text p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* 定制化服务 */
+    .custom-service {
+      width: 1200px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .custom-service h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .custom-service p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .custom-process {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .custom-process img {
+      width: 60%;
+    }
+
+    .custom-step {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .custom-step-item {
+      width: 28%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .custom-step-item img {
+      width: 60px;
+      margin-bottom: 10px;
+    }
+
+    .custom-step-item p {
+      font-size: 14px;
+    }
+
+    /* 立足农膜 布局 */
+    .agriculture-layout {
+      width: 1200px;
+      margin: 40px auto;
+    }
+
+    .agriculture-layout h2 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    .layout-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .layout-list-item {
+      width: 31%;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .layout-list-item img {
+      margin-bottom: 10px;
+    }
+
+    .layout-list-item p {
+      font-size: 14px;
+    }
+
+    /* 底部 */
+    .footer {
+      width: 100%;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .footer p {
+      font-size: 12px;
+    }
+	
+	/* 在原有CSS基础上添加以下样式 */
+	.layout-list-item {
+	  position: relative;
+	  overflow: hidden;
+	  transition: all 0.3s ease;
+	}
+	
+	.layout-list-item .item-description {
+	  position: absolute;
+	  bottom: 0;
+	  left: 0;
+	  width: 100%;
+	  padding: 15px;
+	  background-color: rgba(0, 0, 0, 0.7);
+	  color: white;
+	  font-size: 14px;
+	  transform: translateY(100%);
+	  transition: transform 0.3s ease;
+	  box-sizing: border-box;
+	}
+	
+	.layout-list-item:hover {
+	  transform: translateY(-5px);
+	  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+	}
+	
+	.layout-list-item:hover .item-description {
+	  transform: translateY(0);
+	}
+	
+	/* 保持原有的样式 */
+	.agriculture-layout {
+	  width: 1200px;
+	  margin: 40px auto;
+	}
+	
+	.agriculture-layout h2 {
+	  text-align: center;
+	  font-size: 24px;
+	  margin-bottom: 30px;
+	}
+	
+	.layout-list {
+	  display: flex;
+	  flex-wrap: wrap;
+	  justify-content: space-between;
+	}
+	
+	.layout-list-item {
+	  width: 31%;
+	  margin-bottom: 20px;
+	  text-align: left;
+	}
+	
+	.layout-list-item img {
+	  margin-bottom: 10px;
+	  width: 100%;
+	  height: 200px;
+	  object-fit: cover;
+	}
+	}
+	
+	.layout-list-item .item-title {
+	  font-size: 14px;
+	  margin-bottom: 5px;
+	}
+	
+  </style>
+</head>
+
+<body>
+  <!-- 头部导航，和首页一致 -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html"><img src="images/logo.png" alt="大禾科技logo"></a>
+      </div>
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="about.html" >企业介绍</a></li>
+          <li><a href="hxys.html" class="active">核心优势</a></li>
+          <li><a href="hzal.html">应用案例</a></li>
+          <li><a href="news.html">企业新闻</a></li>
+          <li><a href="nsxy.html">农商学院</a></li>
+          <li><a href="lxwm.html">联系我们</a></li>
+          <li><a href="eng.html">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<img src="images/hxys0.png" alt="图">
+<!-- 
+  <!-- banner 区域 -->
+
+  <!-- 核心优势 -->
+  <section class="core-advantage">
+
+    <h2>核心优势<br>Technical advantages</h2>
+
+    <div class="advantage-item">
+      <div class="advantage-text">
+        <h3>掌握核心“卡脖子”技术——改性技术</h3>
+        <p>PLA/PBAT（或PBST）等原料母粒与大禾科技自主研发的助剂，再加上纳米活性材料，经三螺杆高温混炼获得可降解改性母粒，此母粒的配比要根据终端制品的需求进行定制，终端制品可以设定在膜类、保鲜包装膜袋类或者吸塑片材类等方面。PLA/PBAT（或PBST）等原料母粒与大禾科技自主研发的特殊活性炭原料等，依据产品需要进行不同配比所得之可降解改性母粒可以生产耐温100℃左右的射出产品。可以生产板材类吸塑用包装产品，还可以做成各种规格和功能的保鲜包装材料。最终能为下游终端制品企业提供成熟的生物降解原料供应保障。
+
+大禾科技聚焦绿色可持续农业发展，研发出系列生物降解功能的改性粒子，可用于生产制造育秧杯、育秧盘、生物降解农用地膜以及微量元素地膜、肥效地膜等，即可根据用户的应用需求进行定制。</p>
+      </div>
+      <img src="images/hexy.png" alt="优势1">
+    </div>
+    <div class="advantage-item">
+      <img src="images/heys2.png" alt="优势2">
+      <div class="advantage-text">
+        <h3>业内领先的地膜应用技术——可控崩解、外控降解</h3>
+        <p>公司全生物降解地膜已在主粮、主油及其他经济作物大田应用三年以上，在全球创造性的解决了可控崩解及外控降解的瓶颈，即根据作物生育期内不同阶段以及对全生物降解地膜崩解和降解的需求，设定材料的崩解时间可控和降解过程控制。最终可实现地膜在自然环境中完全降解且分解还肥，以此促进土壤的修复。全生物降解地膜具有抑草、减肥、减药、保墒、促增产功能，同时配合公司自有知识产权的覆膜种植一体化农机装备，大幅度减少了人力成本。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 定制化服务 -->
+  <section class="custom-service">
+    <h2>定制化服务<br>customized services</h2>
+	<h3>大禾科技全生物降解农用地膜</h3>
+
+<h3>农业面源污染防控与治理解决方案提供商</h3>
+<p></p>
+    <p>全生物降解农用地面覆盖薄膜，是大禾科技使用可再生生物基或植物基为原材料研发出的核心爆品。大禾科技开发的全生物降解地膜，其崩解时间和降解进程可针对不同区域的土壤、水文气候、光照强度，以及不同作物生长期的实际需求定向配置不同的材质结构，并且根据农作物的栽培方式，提出优化的作物栽培技术规程，构建依托采用全生物降解地膜的绿色栽培技术体系，更好地服务广大农户。
+</p>
+    <div class="custom-process">
+      <img src="images/gndz.png" alt="定制流程">
+    </div>
+    <h2>大禾科技全生物降解农用地膜定制流程</h2>
+    <div class="custom-step">
+      <img src="images/dzl1.png" alt="定制流程图">      
+    </div>
+  </section>
+
+  <!-- 立足农膜 全面布局 -->
+  <section class="agriculture-layout">
+    <h2>立足农膜 全面布局</h2>
+    <div class="layout-list">
+      <div class="layout-list-item">
+        <img src="images/pl1.png" alt="膜袋类">
+        <p class="item-title">膜袋类</p>
+        <div class="item-description"><p>1.拉伸强度、拉伸率、撕裂强度优于传统膜类材料；</p>
+
+<p>2.作为食品包材，具有较好的阻隔性能;可用于食品果蔬包装、医药和植物药材包装、化妆品、妇婴用品等；</p>
+
+<p>3.作为农用地膜，材料崩解和降解周期可控，可满足农作物、经济作物不同耐候性的覆膜需求。</div>
+      </div>
+      <div class="layout-list-item">
+        <img src="images/pl2.png" alt="发泡类">
+        <p class="item-title">发泡类</p>
+        <div class="item-description">
+			<p>1．微发泡制品：各种食品包装内衬、家电内衬、电子产品转运托盘、餐盒等；</p>
+<p>2．中倍发泡制品：食品包装容器、生鲜托盘等；</p>
+<p>3．高倍发泡制品：物料包装缓冲、填充材料、冷链包装箱、建筑保温等；</p>
+<p>4．在植入大禾科技活性保鲜材料和抑菌材料后，该发泡类材料可广泛应用于果蔬和生鲜物流，减损增效。</div>
+      </div>
+      <div class="layout-list-item">
+        <img src="images/pl3.png" alt="注塑类">
+        <p class="item-title">注塑类</p>
+        <div class="item-description"><p>1.无塑化剂析出，无微塑料危害，健康无毒；</p>
+
+<p>2.力学性能好，刚性高，耐冲击；</p>
+
+<p>3.可低温可冷藏，耐热餐盒可微波加热；</p>
+
+<p>4.具有其他可降解塑料少有的透明度和光泽度，与玻璃纸及PET相当。</div>
+      </div>
+      <div class="layout-list-item">
+        <img src="images/pl4.png" alt="双向拉伸BOPLA">
+        <p class="item-title">双向拉伸BOPLA</p>
+        <div class="item-description">1.优异的透明性，高透氧透湿性、弱酸性，适合鲜花、蔬菜、水果、糕点以及冷藏食品的保鲜包装；</p>
+
+2. 优异的印刷性能， 对常规油墨有良好的附着力；</p>
+
+3. 热封温度较低，实现快速热封，可独立包装，不需复合，节约成本。</div>
+      </div>
+      <div class="layout-list-item">
+        <img src="images/pl5.png" alt="注塑类">
+        <p class="item-title">注塑类</p>
+        <div class="item-description"><p>1.一次性制品：刀、叉、勺、冷饮杯等；</p>
+
+<p>2.日用品及儿童玩具：杯、碗、盘、菜板、文具等家居及儿童玩具；</p>
+
+<p>3.工程塑料：家电外壳、汽车功能件等；</p>
+
+<p>4.医用制品：输液器、药瓶、医用器械等；</p>
+
+<p>5.物流载具：物流周转箱、物流托盘等产品。</p></div>
+      </div>
+      <div class="layout-list-item">
+        <img src="images/pl6.png" alt="农地膜">
+        <p class="item-title">农地膜</p>
+        <div class="item-description"><p>1. 能显著改善土壤物理性状，增加土壤透气性；</p>
+
+<p>2. 保墒、保肥、减药、节水，增加产量；</p>
+
+<p>3. 食品级安全塑料，彻底解决传统塑料地膜的残留问题，根治“白色污染”;</p>
+
+<p>4. 美化乡村环境，减轻农民负担。</p>
+
+ 
+
+ </div>
+      </div>
+    </div>
+  </section>
+  
+
+
+  <!-- 底部 -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 大禾科技发展（南京）有限公司 版权所有</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
